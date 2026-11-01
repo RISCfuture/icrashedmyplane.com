@@ -5,7 +5,7 @@ import type { App } from 'vue'
  * Starts crash and performance reporting for a mounted application.
  *
  * Users answer questions about their own aircraft accident here, and the site publishes no
- * privacy policy. Session Replay, `sendDefaultPii` and the Pinia state plugin would each forward
+ * privacy policy. Session Replay, broad data collection and the Pinia state plugin would each forward
  * those answers to a third party, so none of them are enabled: crash reports carry stack traces
  * only.
  *
@@ -19,7 +19,19 @@ export function startErrorMonitoring(app: App): void {
     dsn: sentryDSN,
     release: import.meta.env.VITE_SENTRY_RELEASE || undefined,
     environment: import.meta.env.PROD ? 'production' : 'development',
-    sendDefaultPii: false,
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: {
+        request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+        response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      },
+      httpBodies: [],
+      urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      genAI: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      graphQL: { document: false, variables: false },
+    },
     integrations: [
       vueIntegration({
         tracingOptions: {
@@ -28,7 +40,7 @@ export function startErrorMonitoring(app: App): void {
       }),
     ],
     tracesSampleRate: 1.0,
-    enableLogs: true,
+
     ignoreErrors: [
       // Browser-extension content scripts inject WebExtension messaging into
       // the page; their failures are not our code and are unfixable here.

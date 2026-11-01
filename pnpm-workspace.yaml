@@ -5,6 +5,8 @@ allowBuilds:
   # Miniflare pulls in sharp only for the Images binding, which this site does not use.
   sharp: false
   workerd: true
+minimumReleaseAgeExclude:
+  - knip@6.44.1
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - cldr-data

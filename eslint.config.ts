@@ -7,6 +7,9 @@ export default tseslint.config(
   {
     name: 'app/files-to-ignore',
     ignores: [
+      'docs/**',
+      'test-results/**',
+      'playwright-report/**',
       'dist/**',
       'node_modules/**',
       '.yarn/**',

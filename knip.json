@@ -8,6 +8,6 @@
     "types": "error",
     "unresolved": "error"
   },
-  "ignoreDependencies": ["@vue/compiler-dom", "@vue/server-renderer"],
+  "ignoreDependencies": ["@vue/compiler-dom", "@vue/server-renderer", "@typescript/native"],
   "ignore": ["src/models/survey/stackTraverser.ts"]
 }
