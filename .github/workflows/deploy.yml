@@ -28,9 +28,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.0
+        uses: pnpm/action-setup@v6.1.1
       - name: Set up Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: pnpm
           node-version-file: .nvmrc
@@ -43,7 +43,7 @@ jobs:
           VITE_SENTRY_RELEASE: ${{ github.sha }}
       # Sourcemaps must reach Sentry BEFORE they are deleted. Do not reorder.
       - name: Create Sentry release
-        uses: getsentry/action-release@v3.7.2
+        uses: getsentry/action-release@v3.9.1
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: timcodes
